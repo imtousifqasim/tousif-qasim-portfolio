@@ -63,7 +63,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        
+         <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-1TX1JYEMPY"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-1TX1JYEMPY');`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
