@@ -1,3 +1,5 @@
+import type { ServicePage } from "@/lib/services"
+
 export const SITE_URL = "https://tousifqasim.dev"
 
 export const PROFILE_IMAGE =
@@ -13,17 +15,8 @@ const websiteId = `${SITE_URL}/#website`
 const digixId = "https://digix.com.pk/#organization"
 const cloudxId = "https://cloudxhost.org/#organization"
 
-// Keep these facts in step with the Work Experience and Services sections in
-// src/app/page.tsx: search engines expect structured data to match the page.
-const services = [
-  "WordPress Development",
-  "WHMCS Setup & Integration",
-  "Domain Reseller Solutions",
-  "Website Recovery & Security",
-  "Web Hosting & Support",
-  "Shopify Development",
-]
-
+// Keep these facts in step with the Work Experience section in src/app/page.tsx:
+// search engines expect structured data to match the page.
 export const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -34,16 +27,6 @@ export const structuredData = {
       name: "Tousif Qasim",
       inLanguage: "en",
       publisher: { "@id": personId },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_URL}/#webpage`,
-      url: `${SITE_URL}/`,
-      name: SITE_TITLE,
-      description: SITE_DESCRIPTION,
-      inLanguage: "en",
-      isPartOf: { "@id": websiteId },
-      mainEntity: { "@id": personId },
     },
     {
       "@type": "Person",
@@ -66,7 +49,7 @@ export const structuredData = {
         { "@id": digixId },
         { "@id": cloudxId },
       ],
-      knowsAbout: ["WordPress", "WooCommerce", "Shopify", "WHMCS", "Web hosting", "Website security"],
+      knowsAbout: ["WordPress", "WooCommerce", "Shopify", "WHMCS", "Web hosting", "Website security", "Custom SaaS development", "Web portal development"],
       sameAs: [
         "https://www.linkedin.com/in/itxtousifahmad",
         "https://www.facebook.com/imtousifqasim",
@@ -93,12 +76,43 @@ export const structuredData = {
       foundingDate: "2026-09",
       founder: { "@id": personId },
     },
-    ...services.map((name) => ({
-      "@type": "Service",
-      name,
-      serviceType: name,
-      url: `${SITE_URL}/#services`,
-      provider: { "@id": personId },
-    })),
   ],
+}
+
+// Home page only: the page that is about the person.
+export const homePageData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/#webpage`,
+  url: `${SITE_URL}/`,
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+  isPartOf: { "@id": websiteId },
+  mainEntity: { "@id": personId },
+}
+
+export function servicePageData(page: ServicePage) {
+  const url = `${SITE_URL}/services/${page.slug}`
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.name,
+        serviceType: page.name,
+        description: page.metaDescription,
+        url,
+        provider: { "@id": personId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: page.name, item: url },
+        ],
+      },
+    ],
+  }
 }

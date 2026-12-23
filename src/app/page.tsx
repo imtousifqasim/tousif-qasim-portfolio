@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence } from "framer-motion"
-import { Sun, Moon, Menu, X, Mail, Phone, MapPin, Code, Server, Globe, Shield, Headphones, Palette, Database, GraduationCap, Award, Calendar, Building2, ExternalLink, ChevronRight } from "lucide-react"
+import { Sun, Moon, Menu, X, Mail, Phone, MapPin, Code, Server, Globe, Shield, Headphones, Palette, Database, GraduationCap, Award, Calendar, Building2, ExternalLink, ChevronRight, Layers, LayoutDashboard } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { HeroBackground } from "@/components/HeroBackground"
 import { SectionHeader } from "@/components/SectionHeader"
@@ -19,6 +20,7 @@ import { ProcessSection } from "@/components/ProcessSection"
 import { PricingSection } from "@/components/PricingSection"
 import { ContactSection } from "@/components/ContactSection"
 import { EnhancedFooter } from "@/components/EnhancedFooter"
+import { homePageData } from "@/lib/seo"
 
 const EMAILJS_SERVICE_ID = "service_h0vy9vu"
 const EMAILJS_TEMPLATE_ID = "template_d1uho8h"
@@ -104,33 +106,51 @@ const education = [
 const services = [
   {
     title: "WordPress Development",
+    href: "/services/wordpress-developer",
     description: "Custom themes, plugins, and full website development with WooCommerce integration.",
     icon: Code,
   },
   {
     title: "WHMCS Setup & Integration",
+    href: "/services/whmcs-developer",
     description: "Complete WHMCS configuration, automation, and seamless WordPress integration.",
     icon: Server,
   },
   {
     title: "Domain Reseller Solutions",
+    href: "/services/whmcs-developer",
     description: "Full-featured domain reseller platforms with automated registration and renewal.",
     icon: Globe,
   },
   {
     title: "Website Recovery & Security",
+    href: "/services/wordpress-developer",
     description: "Professional malware removal, hacked site restoration, and security hardening.",
     icon: Shield,
   },
   {
     title: "Web Hosting & Support",
+    href: "/services/web-hosting",
     description: "Reliable hosting setup, server management, and round-the-clock technical support.",
     icon: Headphones,
   },
   {
-    title: "Shopify",
+    title: "Shopify Development",
+    href: "/services/shopify-developer",
     description: "Modern, responsive Shopify designs for exceptional user experiences.",
     icon: Palette,
+  },
+  {
+    title: "Custom SaaS Development",
+    href: "/services/custom-saas-development",
+    description: "Custom web software with user accounts, plans, billing and an admin panel.",
+    icon: Layers,
+  },
+  {
+    title: "Custom Portals",
+    href: "/services/portal-development",
+    description: "Client, staff and admin portals where people log in and manage their own work.",
+    icon: LayoutDashboard,
   },
 ]
 
@@ -192,6 +212,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageData).replace(/</g, "\\u003c") }}
+      />
       <header className="fixed top-4 left-0 right-0 z-50 px-4">
         <nav className="max-w-6xl mx-auto bg-background/60 backdrop-blur-xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.12)] rounded-full px-4 sm:px-6 py-2">
           <div className="flex items-center justify-between h-14">
@@ -669,7 +693,7 @@ export default function Home() {
             highlighted="Deliver"
           />
 
-          <div className="phone-swipe md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8">
+          <div className="phone-swipe md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
             {services.map((service, index) => (
               <motion.div
                 key={service.title}
@@ -694,9 +718,9 @@ export default function Home() {
                       {service.description}
                     </p>
 
-                    <a href="#pricing" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand group-hover:translate-x-2 transition-all duration-300">
+                    <Link href={service.href} aria-label={`Learn more about ${service.title}`} className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand group-hover:translate-x-2 transition-all duration-300">
                       Learn More <ChevronRight className="h-4 w-4" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </motion.div>

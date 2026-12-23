@@ -1,14 +1,16 @@
 "use client"
 
+import Link from "next/link"
+import { servicePages } from "@/lib/services"
 import { Mail, Phone, ChevronUp, MapPin } from "lucide-react"
 
 const footerNav = [
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Hosting Companies", href: "#hosting" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Portfolio", href: "#portfolio" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/#about" },
+  { name: "Services", href: "/#services" },
+  { name: "Hosting Companies", href: "/#hosting" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Portfolio", href: "/#portfolio" },
+  { name: "Contact", href: "/#contact" },
 ]
 
 const socials = [
@@ -58,7 +60,7 @@ export function EnhancedFooter() {
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-1 flex flex-col">
-            <a href="#home" className="text-2xl font-bold text-brand">
+            <a href="/#home" className="text-2xl font-bold text-brand">
               Tousif.
             </a>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
@@ -103,11 +105,13 @@ export function EnhancedFooter() {
               Services
             </h4>
             <ul className="space-y-3 flex-1">
-              <li><a href="#services" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">WordPress Development</a></li>
-              <li><a href="#services" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">WHMCS Setup</a></li>
-              <li><a href="#services" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Shopify Development</a></li>
-              <li><a href="#services" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Website Security</a></li>
-              <li><a href="#services" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Web Hosting</a></li>
+              {servicePages.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -133,7 +137,7 @@ export function EnhancedFooter() {
               ))}
             </div>
             <a
-              href="#contact"
+              href="/#contact"
               className="inline-block px-5 py-2.5 text-sm font-bold rounded-xl bg-gradient-to-r from-emerald-700 to-teal-500 text-white hover:from-emerald-800 hover:to-teal-600 transition-all shadow-lg shadow-emerald-600/20"
             >
               Start a Project
