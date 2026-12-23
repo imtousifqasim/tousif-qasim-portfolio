@@ -8,6 +8,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-brand: var(--brand);
   --color-foreground: var(--foreground);
   --font-sans: 'Plus Jakarta Sans', var(--font-geist-sans);
   --font-serif: 'Playfair Display', serif;
@@ -51,6 +52,7 @@
   :root {
     --radius: 0.75rem;
     --background: #F9FAFB;
+    --brand: #00674b;
     --foreground: #111827;
     --card: #FFFFFF;
     --card-foreground: #111827;
@@ -86,6 +88,7 @@
 
   .dark {
     --background: #0F172A;
+    --brand: #34d399;
     --foreground: #F9FAFB;
     --card: #1E293B;
     --card-foreground: #F9FAFB;
@@ -129,6 +132,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* keeps headings clear of the fixed menu when a menu link is clicked */
+    scroll-padding-top: 3.5rem;
   }
 }
 
@@ -319,4 +324,90 @@ nextjs-portal {
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+}
+
+/* Card rows that swipe sideways on phones and stay a normal grid from 768px up */
+@media (max-width: 767px) {
+  .phone-swipe {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
+  .phone-swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .phone-swipe > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Technology logo slider: two identical groups, so moving by half the track loops without a jump */
+.tech-slider {
+  overflow: hidden;
+  padding-block: 0.25rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tech-slider-track {
+  display: flex;
+  width: max-content;
+  animation: tech-slide 45s linear infinite;
+}
+
+.tech-slider:hover .tech-slider-track {
+  animation-play-state: paused;
+}
+
+.tech-slider-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.tech-slider-logo {
+  color: var(--logo);
+}
+
+.dark .tech-slider-logo {
+  color: var(--logo-dark);
+}
+
+@keyframes tech-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-slider {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tech-slider-track {
+    width: auto;
+    animation: none;
+  }
+
+  .tech-slider-group {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .tech-slider-group[aria-hidden="true"] {
+    display: none;
+  }
 }

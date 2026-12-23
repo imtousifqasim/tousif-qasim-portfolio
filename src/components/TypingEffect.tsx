@@ -30,7 +30,7 @@ export function TypingEffect() {
   }, [charIndex, isDeleting, wordIndex])
 
   return (
-    <span className="text-emerald-600">
+    <span className="text-emerald-600 dark:text-brand">
       {words[wordIndex].substring(0, charIndex)}
       <span className="animate-pulse">|</span>
     </span>

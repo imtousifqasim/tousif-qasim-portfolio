@@ -47,7 +47,7 @@ export function StatsCounter({ end, suffix = "", label }: StatsCounterProps) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-3xl font-black text-[#00674b]"
+        className="text-3xl font-black text-brand"
       >
         {count}{suffix}
       </motion.p>

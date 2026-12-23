@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { VisualEditsMessenger } from "orchids-visual-edits";
 import WhatsAppChat from "@/components/WhatsAppChat";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
+import { PROFILE_IMAGE, SITE_DESCRIPTION, SITE_TITLE, structuredData } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "Tousif Qasim | WordPress, Shopify & WHMCS Developer",
-  description: "I’m Tousif Qasim, Professional WordPress, Shopify & WHMCS developer with 7+ years' experience, delivering custom websites, eCommerce stores, and automated solutions.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/favicon.ico",
   },
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
     { name: "Tousif Qasim", url: "https://tousifqasim.dev/" }
   ],
   openGraph: {
-    title: "Tousif Qasim | WordPress, Shopify & WHMCS Developer",
-    description: "I’m Tousif Qasim, Professional WordPress, Shopify & WHMCS developer with 7+ years' experience, delivering custom websites, eCommerce stores, and automated solutions.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "https://tousifqasim.dev/",
     siteName: "Tousif Qasim",
     images: [
       {
-        url: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940829/Tousif-Qasim_y8xwis.webp",
-        width: 1200,
-        height: 630,
+        url: PROFILE_IMAGE,
+        width: 640,
+        height: 724,
         alt: "Tousif Qasim – WordPress, Shopify & WHMCS Developer"
       }
     ],
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tousif Qasim | WordPress, Shopify & WHMCS Developer",
-    description: "I’m Tousif Qasim, Professional WordPress, Shopify & WHMCS developer with 7+ years' experience, delivering custom websites, eCommerce stores, and automated solutions.",
-    images: ["https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940829/Tousif-Qasim_y8xwis.webp"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [PROFILE_IMAGE],
     creator: "@tousifqasim"
   }
 };
@@ -77,29 +77,13 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Tousif Qasim",
-              jobTitle: "WordPress, Shopify & WHMCS Developer",
-              url: "https://tousifqasim.dev/",
-              image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940829/Tousif-Qasim_y8xwis.webp",
-              sameAs: [
-                "https://twitter.com/tousifqasim"
-              ]
-            })
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Script
-          id="orchids-browser-logs"
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
-          strategy="afterInteractive"
-          data-orchids-project-id="6fc49cd7-a913-4ebe-b2d7-68dbf65f40f2"
-        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -108,7 +92,6 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-        <VisualEditsMessenger />
         <WhatsAppChat />
       </body>
     </html>

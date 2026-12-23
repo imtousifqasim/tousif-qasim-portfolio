@@ -3,17 +3,17 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  Mail, Phone, MapPin, Send, Check, X, Instagram, Facebook, MessageCircle,
+  Mail, Phone, MapPin, Send, Check, X, Instagram, Facebook, Linkedin, MessageCircle,
   DollarSign, Code, Globe, ShoppingCart, Shield, Server, Package, HelpCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SectionHeader } from "@/components/SectionHeader"
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
 import emailjs from "@emailjs/browser"
 
 const EMAILJS_SERVICE_ID = "service_h0vy9vu"
@@ -53,34 +53,19 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-24 overflow-hidden">
+    <section id="contact" className="relative py-12 md:py-14 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-600/5 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-teal-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <Badge className="bg-emerald-600/10 text-emerald-600 border-emerald-600/20 mb-4 px-4 py-1">
-            Contact
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Get In{" "}
-            <span className="bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
-              Touch
-            </span>
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get in touch for custom WordPress, WHMCS, or web development solutions.
-            I&apos;m ready to help bring your project to life!
-          </p>
-        </motion.div>
+        <SectionHeader
+          badge="Contact"
+          title="Get In"
+          highlighted="Touch"
+          description="Get in touch for custom WordPress, WHMCS, or web development solutions. I'm ready to help bring your project to life!"
+        />
 
         <div className="grid lg:grid-cols-2 gap-12">
           <motion.div
@@ -90,7 +75,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="space-y-8"
           >
-            <Card className="border-border/50 bg-white/5 dark:bg-black/5 backdrop-blur-xl">
+            <Card className="border-border bg-card dark:bg-white/[0.03] backdrop-blur-xl">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-500 flex items-center justify-center">
@@ -123,14 +108,14 @@ export function ContactSection() {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Location</p>
-                      <p className="font-semibold text-foreground">Hujra Shah Muqeem, Pakistan</p>
+                      <p className="font-semibold text-foreground">Lahore, Pakistan</p>
                     </div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 bg-white/5 dark:bg-black/5 backdrop-blur-xl">
+            <Card className="border-border bg-card dark:bg-white/[0.03] backdrop-blur-xl">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-foreground mb-4">
                   Follow Me
@@ -143,6 +128,9 @@ export function ContactSection() {
                   </a>
                   <a href="https://www.instagram.com/tousifqasim/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center hover:bg-pink-500/20 hover:border-pink-500/40 hover:scale-110 transition-all">
                     <Instagram className="h-5 w-5 text-pink-500" />
+                  </a>
+                  <a href="https://www.linkedin.com/in/itxtousifahmad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-12 h-12 rounded-xl bg-sky-600/10 border border-sky-600/20 flex items-center justify-center hover:bg-sky-600/20 hover:border-sky-600/40 hover:scale-110 transition-all">
+                    <Linkedin className="h-5 w-5 text-sky-600" />
                   </a>
                   <a href="https://www.facebook.com/imtousifqasim" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl bg-emerald-600/10 border border-emerald-600/20 flex items-center justify-center hover:bg-emerald-600/20 hover:border-emerald-600/40 hover:scale-110 transition-all">
                     <Facebook className="h-5 w-5 text-emerald-600" />
@@ -163,7 +151,7 @@ export function ContactSection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="border-border/50 bg-white/5 dark:bg-black/5 backdrop-blur-xl overflow-hidden">
+            <Card className="border-border bg-card dark:bg-white/[0.03] backdrop-blur-xl overflow-hidden">
               <CardContent className="p-6 lg:p-8">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/25">
@@ -182,7 +170,7 @@ export function ContactSection() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
-                      className="bg-white/5 dark:bg-black/10 border-white/10 h-14 pl-4 text-base rounded-xl focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                      className="bg-card dark:bg-white/[0.04] border-gray-300 dark:border-white/15 h-14 pl-4 text-base rounded-xl focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
                     />
                     <Input
                       type="email"
@@ -190,7 +178,7 @@ export function ContactSection() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
-                      className="bg-white/5 dark:bg-black/10 border-white/10 h-14 pl-4 text-base rounded-xl focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                      className="bg-card dark:bg-white/[0.04] border-gray-300 dark:border-white/15 h-14 pl-4 text-base rounded-xl focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
                     />
 
                     {/* Budget Range Select */}
@@ -198,10 +186,10 @@ export function ContactSection() {
                       value={formData.budget}
                       onValueChange={(val) => setFormData({ ...formData, budget: val })}
                     >
-                      <SelectTrigger className="w-full h-14 text-base rounded-xl bg-white/5 dark:bg-black/10 border-white/10 focus:border-emerald-600/50 transition-all">
+                      <SelectTrigger className="w-full h-14 text-base rounded-xl bg-card dark:bg-white/[0.04] border-gray-300 dark:border-white/15 focus:border-emerald-600/50 transition-all">
                         <SelectValue placeholder="Select Budget Range" />
                       </SelectTrigger>
-                      <SelectContent className="border-white/10 bg-background/95 backdrop-blur-xl">
+                      <SelectContent className="border-border bg-background/95 backdrop-blur-xl">
                         <SelectItem value="< $100" className="py-3 px-3 text-base">
                           <DollarSign className="h-4 w-4 shrink-0 text-emerald-600" />
                           &lt; $100
@@ -234,10 +222,10 @@ export function ContactSection() {
                       value={formData.interest}
                       onValueChange={(val) => setFormData({ ...formData, interest: val })}
                     >
-                      <SelectTrigger className="w-full h-14 text-base rounded-xl bg-white/5 dark:bg-black/10 border-white/10 focus:border-emerald-600/50 transition-all">
+                      <SelectTrigger className="w-full h-14 text-base rounded-xl bg-card dark:bg-white/[0.04] border-gray-300 dark:border-white/15 focus:border-emerald-600/50 transition-all">
                         <SelectValue placeholder="What are you looking for?" />
                       </SelectTrigger>
-                      <SelectContent className="border-white/10 bg-background/95 backdrop-blur-xl">
+                      <SelectContent className="border-border bg-background/95 backdrop-blur-xl">
                         <SelectItem value="WordPress Development" className="py-3 px-3 text-base">
                           <Code className="h-4 w-4 shrink-0 text-emerald-600" />
                           WordPress Development
@@ -275,7 +263,7 @@ export function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       required
                       rows={5}
-                      className="bg-white/5 dark:bg-black/10 border-white/10 p-4 text-base rounded-xl resize-none focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                      className="bg-card dark:bg-white/[0.04] border-gray-300 dark:border-white/15 p-4 text-base rounded-xl resize-none focus:border-emerald-600/50 focus:ring-2 focus:ring-emerald-600/20 transition-all"
                     />
                   </div>
 
@@ -336,7 +324,7 @@ export function ContactSection() {
               className="relative w-full max-w-md"
               onClick={(e) => e.stopPropagation()}
             >
-              <Card className="border-border/50 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden">
+              <Card className="border-border bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-700/10 via-teal-500/5 to-transparent pointer-events-none" />
                 <CardContent className="p-8 relative z-10">
                   <button

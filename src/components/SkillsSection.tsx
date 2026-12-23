@@ -13,26 +13,25 @@ interface Skill {
   level: number
   icon: LucideIcon
   category: string
-  years: string
 }
 
 const skills: Skill[] = [
-  { name: "WordPress", level: 95, icon: Code, category: "CMS & Platforms", years: "7+" },
-  { name: "WHMCS", level: 90, icon: Server, category: "CMS & Platforms", years: "5+" },
-  { name: "Shopify", level: 85, icon: ShoppingCart, category: "CMS & Platforms", years: "3+" },
+  { name: "WordPress", level: 95, icon: Code, category: "CMS & Platforms" },
+  { name: "WHMCS", level: 90, icon: Server, category: "CMS & Platforms" },
+  { name: "Shopify", level: 85, icon: ShoppingCart, category: "CMS & Platforms" },
 
-  { name: "JavaScript / React", level: 82, icon: Zap, category: "Frontend", years: "4+" },
-  { name: "Tailwind CSS", level: 85, icon: Palette, category: "Frontend", years: "3+" },
+  { name: "JavaScript / React", level: 82, icon: Zap, category: "Frontend" },
+  { name: "Tailwind CSS", level: 85, icon: Palette, category: "Frontend" },
 
-  { name: "PHP / Laravel", level: 88, icon: Terminal, category: "Backend", years: "5+" },
-  { name: "MySQL / Databases", level: 80, icon: Database, category: "Backend", years: "5+" },
-  { name: "API Integration", level: 85, icon: Shield, category: "Backend", years: "4+" },
-  { name: "Node.js", level: 70, icon: Cpu, category: "Backend", years: "2+" },
+  { name: "PHP / Laravel", level: 88, icon: Terminal, category: "Backend" },
+  { name: "MySQL / Databases", level: 80, icon: Database, category: "Backend" },
+  { name: "API Integration", level: 85, icon: Shield, category: "Backend" },
+  { name: "Node.js", level: 70, icon: Cpu, category: "Backend" },
 
-  { name: "cPanel / Hosting", level: 90, icon: Cloud, category: "DevOps & Tools", years: "6+" },
-  { name: "SEO Optimization", level: 85, icon: Search, category: "DevOps & Tools", years: "5+" },
-  { name: "Git / Version Control", level: 80, icon: Layers, category: "DevOps & Tools", years: "4+" },
-  { name: "Responsive Design", level: 90, icon: Smartphone, category: "DevOps & Tools", years: "6+" },
+  { name: "cPanel / Hosting", level: 90, icon: Cloud, category: "DevOps & Tools" },
+  { name: "SEO Optimization", level: 85, icon: Search, category: "DevOps & Tools" },
+  { name: "Git / Version Control", level: 80, icon: Layers, category: "DevOps & Tools" },
+  { name: "Responsive Design", level: 90, icon: Smartphone, category: "DevOps & Tools" },
 ]
 
 const categories = [...new Set(skills.map((s) => s.category))]
@@ -74,9 +73,6 @@ export function SkillsSection() {
             {skills.length}+ Technologies
           </span>
           <span className="px-4 py-2 text-xs font-bold uppercase tracking-widest rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            7+ Years Experience
-          </span>
-          <span className="px-4 py-2 text-xs font-bold uppercase tracking-widest rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             50+ Projects Delivered
           </span>
         </motion.div>
@@ -99,9 +95,6 @@ export function SkillsSection() {
                     <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-500 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg shadow-emerald-600/20">
                       <skill.icon className="h-7 w-7 sm:h-8 sm:w-8 text-white" />
                     </div>
-                    <span className="absolute -top-1 -right-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 backdrop-blur-xl">
-                      {skill.years}y
-                    </span>
                   </div>
 
                   <div>
@@ -162,9 +155,6 @@ export function SkillsSection() {
                             </span>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                              {skill.years}y
-                            </span>
                             <span className="text-[11px] sm:text-xs font-bold text-muted-foreground tabular-nums">
                               {skill.level}%
                             </span>

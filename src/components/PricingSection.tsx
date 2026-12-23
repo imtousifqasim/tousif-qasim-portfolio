@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Check, Sparkles, Zap, Crown, Code, MessageCircle, CreditCard } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SectionHeader } from "@/components/SectionHeader"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 
@@ -87,33 +88,19 @@ interface PricingSectionProps {
 
 export function PricingSection({ currency }: PricingSectionProps) {
   return (
-    <section id="pricing" className="relative py-24 overflow-hidden bg-muted/20">
+    <section id="pricing" className="relative py-12 md:py-14 overflow-hidden bg-muted/20">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <Badge className="bg-emerald-600/10 text-emerald-600 border-emerald-600/20 mb-4 px-4 py-1">
-            Pricing Plans
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Transparent{" "}
-            <span className="bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent">
-              Pricing
-            </span>
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose the perfect plan for your needs. All plans include quality work and dedicated support.
-          </p>
-        </motion.div>
+        <SectionHeader
+          badge="Pricing Plans"
+          title="Transparent"
+          highlighted="Pricing"
+          description="Choose the perfect plan for your needs. All plans include quality work and dedicated support."
+        />
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {pricingPlans.map((plan, index) => (
@@ -136,7 +123,7 @@ export function PricingSection({ currency }: PricingSectionProps) {
               <Card className={`w-full relative overflow-hidden transition-all duration-500 flex flex-col ${
                 plan.popular
                   ? "border-emerald-600/50 bg-gradient-to-b from-emerald-600/5 to-transparent shadow-xl shadow-emerald-600/10"
-                  : "border-border/50 bg-white/5 dark:bg-black/5 backdrop-blur-xl"
+                  : "border-border bg-card dark:bg-white/[0.03] backdrop-blur-xl"
               } hover:border-emerald-600/50 hover:shadow-xl hover:shadow-emerald-600/10 group-hover:scale-[1.02]`}>
 
                 <div className="absolute inset-0 bg-gradient-to-b from-emerald-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -160,7 +147,7 @@ export function PricingSection({ currency }: PricingSectionProps) {
                           {plan.originalPKR}
                         </span>
                         <span className={`text-3xl sm:text-4xl font-bold ${
-                          plan.popular ? "bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent" : "text-foreground"
+                          plan.popular ? "bg-gradient-to-r from-emerald-700 to-teal-500 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent" : "text-foreground"
                         }`}>
                           {plan.pricePKR}
                         </span>
@@ -168,7 +155,7 @@ export function PricingSection({ currency }: PricingSectionProps) {
                     ) : (
                       <div className="flex items-baseline gap-1">
                         <span className={`text-4xl font-bold ${
-                          plan.popular ? "bg-gradient-to-r from-emerald-700 to-teal-500 bg-clip-text text-transparent" : "text-foreground"
+                          plan.popular ? "bg-gradient-to-r from-emerald-700 to-teal-500 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent" : "text-foreground"
                         }`}>
                           {plan.price}
                         </span>
@@ -226,17 +213,17 @@ export function PricingSection({ currency }: PricingSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
-          className="mt-10 text-center"
+          className="mt-8 text-center"
         >
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-xl">
+          <div className="inline-flex flex-wrap justify-center items-center gap-3 px-6 py-3 rounded-2xl bg-card dark:bg-white/[0.03] border border-border backdrop-blur-xl">
             <CreditCard className="h-5 w-5 text-emerald-600" />
             <span className="text-sm text-muted-foreground font-medium">Accepted Payments:</span>
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 text-xs font-bold bg-white/5 rounded-md">Visa</span>
-              <span className="px-3 py-1 text-xs font-bold bg-white/5 rounded-md">Mastercard</span>
-              <span className="px-3 py-1 text-xs font-bold bg-white/5 rounded-md">PayPal</span>
-              <span className="px-3 py-1 text-xs font-bold bg-white/5 rounded-md">Bank Transfer</span>
-              <span className="px-3 py-1 text-xs font-bold bg-white/5 rounded-md">USDT</span>
+            <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+              <span className="px-3 py-1 text-xs font-bold bg-muted/60 rounded-md">Visa</span>
+              <span className="px-3 py-1 text-xs font-bold bg-muted/60 rounded-md">Mastercard</span>
+              <span className="px-3 py-1 text-xs font-bold bg-muted/60 rounded-md">PayPal</span>
+              <span className="px-3 py-1 text-xs font-bold bg-muted/60 rounded-md">Bank Transfer</span>
+              <span className="px-3 py-1 text-xs font-bold bg-muted/60 rounded-md">USDT</span>
             </div>
           </div>
         </motion.div>
@@ -247,7 +234,7 @@ export function PricingSection({ currency }: PricingSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
           viewport={{ once: true }}
-          className="mt-10"
+          className="mt-8"
         >
           <Card className="relative overflow-hidden border-dashed border-2 border-emerald-500/30 bg-gradient-to-r from-emerald-500/5 via-teal-500/5 to-emerald-600/5 backdrop-blur-xl hover:border-emerald-500/50 transition-all duration-500 group">
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-emerald-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -310,7 +297,7 @@ export function PricingSection({ currency }: PricingSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           viewport={{ once: true }}
-          className="mt-12 text-center"
+          className="mt-8 text-center"
         >
           <p className="text-muted-foreground">
             All plans include free consultation.{" "}

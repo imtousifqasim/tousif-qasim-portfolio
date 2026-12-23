@@ -4,15 +4,18 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence } from "framer-motion"
-import { Sun, Moon, Menu, X, Mail, Phone, MapPin, Code, Server, Globe, Shield, Headphones, Palette, Database, GraduationCap, Award, Calendar, Building2, Layers, ExternalLink, ChevronRight } from "lucide-react"
+import { Sun, Moon, Menu, X, Mail, Phone, MapPin, Code, Server, Globe, Shield, Headphones, Palette, Database, GraduationCap, Award, Calendar, Building2, ExternalLink, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { HeroBackground } from "@/components/HeroBackground"
 import { SectionHeader } from "@/components/SectionHeader"
 import { TypingEffect } from "@/components/TypingEffect"
 import { StatsCounter } from "@/components/StatsCounter"
+import { TechSlider } from "@/components/TechSlider"
 import { BackToTop } from "@/components/BackToTop"
 import { PortfolioSection } from "@/components/PortfolioSection"
 import { ReviewsSection } from "@/components/ReviewsSection"
+import { HostingSection } from "@/components/HostingSection"
+import { ProcessSection } from "@/components/ProcessSection"
 import { PricingSection } from "@/components/PricingSection"
 import { ContactSection } from "@/components/ContactSection"
 import { EnhancedFooter } from "@/components/EnhancedFooter"
@@ -32,58 +35,70 @@ const navigation = [
   { name: "Contact", href: "#contact" },
 ]
 
-const workExperience = [
+type WorkExperience = {
+  title: string
+  company: string
+  url?: string
+  period?: string
+  description: string
+  icon: typeof Building2
+  color: string
+  current: boolean
+  featured: boolean
+  skills?: string[]
+}
+
+const workExperience: WorkExperience[] = [
   {
-    title: "WordPress Architect",
-    company: "DigiScripts",
-    period: "Jan 2020 – Present",
-    description: "Architect and maintain enterprise WordPress ecosystems including custom plugin development, multisite networks, and headless CMS implementations. Lead technical roadmap for WHMCS-WordPress integration, automate hosting provisioning workflows, and build scalable REST API solutions for client portals.",
+    title: "IT Director",
+    company: "Ghais Jhuggi Taleem Foundation",
+    url: "https://gjtfoundation.com",
+    period: "Oct 2026 – Present",
+    description: "Managing, maintaining, and designing websites with a focus on modern UI/UX, responsive layouts, and an improved user experience.",
     icon: Building2,
     color: "from-emerald-700 to-teal-500",
     current: true,
     featured: true,
-    skills: ["WordPress", "WHMCS", "PHP", "JavaScript", "API Integration", "MySQL", "cPanel API", "Laravel"],
   },
   {
-    title: "Senior WHMCS Developer",
-    company: "KodeXs",
-    period: "Mar 2019 – Dec 2020",
-    description: "Designed and deployed custom WHMCS modules for domain registration, SSL provisioning, and server management automation. Built payment gateway integrations including PayPal, Stripe, and 2Checkout. Automated cPanel account creation, suspension, and resource monitoring through WHMCS API hooks.",
+    title: "Owner",
+    company: "DigiX",
+    url: "https://digix.com.pk",
+    period: "Sep 2025 – Present",
+    description: "My own web hosting company, serving customers in Pakistan and abroad. We offer shared, WordPress, Python and Node.js hosting along with cloud VPS, domain registration and SSL, built on NVMe storage, LiteSpeed and cPanel.",
     icon: Server,
     color: "from-emerald-500 to-teal-500",
-    current: false,
+    current: true,
     featured: false,
-    skills: ["WHMCS", "WordPress", "PHP", "cPanel/WHM API", "Payment Gateways", "Automation", "MySQL"],
   },
   {
-    title: "WordPress & WHMCS Developer",
-    company: "DigiX",
-    period: "Jun 2018 – Feb 2019",
-    description: "Built custom WordPress plugins for membership management and e-commerce. Integrated WHMCS with WordPress for unified client billing and support ticketing. Optimized database queries and caching layers for high-traffic WordPress sites. Developed RESTful APIs connecting WHMCS to third-party provisioning platforms.",
-    icon: Layers,
+    title: "Owner",
+    company: "CloudX Host",
+    url: "https://cloudxhost.org",
+    period: "Sep 2026 – Present",
+    description: "My second web hosting company, started a year after DigiX. The whole project is custom coded, and it runs on my own custom-built solution.",
+    icon: Server,
     color: "from-emerald-500 to-teal-500",
-    current: false,
+    current: true,
     featured: false,
-    skills: ["WordPress", "WHMCS", "PHP", "JavaScript", "API Development", "MySQL", "Redis"],
   },
   {
-    title: "Junior WordPress Developer",
+    title: "Manager",
     company: "AZ Software House",
-    period: "Sep 2016 – May 2018",
-    description: "Developed custom WordPress themes from PSD/Figma mockups using PHP, HTML/CSS, and JavaScript. Built and maintained plugins for contact forms, sliders, and SEO optimization. Assisted in WHMCS template customization and email automation. Collaborated directly with clients on requirements gathering and revision cycles.",
+    period: "Dec 2024 – Mar 2026",
+    description: "Managed day-to-day work at the software house in Hujra Shah Muqeem, the city where I started my career before moving to Lahore.",
     icon: Code,
     color: "from-[#00674b] to-[#00674b]",
     current: false,
     featured: true,
-    skills: ["WordPress", "WHMCS", "PHP", "HTML/CSS", "JavaScript", "Plugin Development"],
   },
 ]
 
 const education = [
   { title: "Data Science", institution: "Ideoversity Training Institute, Arfa Tower", year: "Currently Studying", icon: Database },
   { title: "Web Development Diploma", institution: "Web Development Diploma", year: "2022-2023", icon: Code },
-  { title: "Inter in Computer Science (ICS)", institution: "ICS", year: "2023-2025", icon: GraduationCap },
-  { title: "Matric", institution: "Matriculation", year: "2021-2023", icon: Award },
+  { title: "Inter in Computer Science (ICS)", institution: "ILM College, Hujra Shah Muqeem Campus", year: "2023-2025", icon: GraduationCap },
+  { title: "Matric", institution: "Allied School, HSM Campus", year: "2021-2023", icon: Award },
 ]
 
 const services = [
@@ -178,9 +193,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <header className="fixed top-4 left-0 right-0 z-50 px-4">
-        <nav className="max-w-6xl mx-auto bg-background/60 backdrop-blur-xl border border-white/10 dark:border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.12)] rounded-full px-6 py-2">
+        <nav className="max-w-6xl mx-auto bg-background/60 backdrop-blur-xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.12)] rounded-full px-4 sm:px-6 py-2">
           <div className="flex items-center justify-between h-14">
-            <a href="#home" className="text-xl font-bold text-[#00674b] hover:scale-105 transition-transform">
+            <a href="#home" className="text-xl font-bold text-brand hover:scale-105 transition-transform">
               Tousif.
             </a>
 
@@ -204,16 +219,17 @@ export default function Home() {
               })}
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center bg-muted/30 rounded-full p-1 border border-white/5">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center bg-muted/30 rounded-full p-1 border border-border">
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-pressed={currency === "USD"}
                   onClick={() => setCurrency("USD")}
-                  className={`rounded-full px-3 h-7 text-[10px] font-bold transition-all ${
+                  className={`rounded-full px-2.5 sm:px-3 h-7 text-[10px] font-bold transition-all ${
                     currency === "USD" 
                       ? "bg-gradient-to-r from-emerald-700 to-teal-500 !text-white hover:!text-white shadow-md shadow-emerald-700/10" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
                   USD
@@ -221,11 +237,12 @@ export default function Home() {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-pressed={currency === "PKR"}
                   onClick={() => setCurrency("PKR")}
-                  className={`rounded-full px-3 h-7 text-[10px] font-bold transition-all ${
+                  className={`rounded-full px-2.5 sm:px-3 h-7 text-[10px] font-bold transition-all ${
                     currency === "PKR" 
                       ? "bg-gradient-to-r from-emerald-700 to-teal-500 !text-white hover:!text-white shadow-md shadow-emerald-700/10" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
                   PKR
@@ -235,8 +252,9 @@ export default function Home() {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Switch light or dark mode"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="rounded-full w-9 h-9 border border-white/5 hover:bg-white/5"
+                className="rounded-full w-9 h-9 border border-border hover:bg-muted"
               >
                 <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                 <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
@@ -245,7 +263,9 @@ export default function Home() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden w-9 h-9 rounded-full border border-white/5"
+                className="md:hidden w-9 h-9 rounded-full border border-border"
+                aria-label="Menu"
+                aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -262,7 +282,7 @@ export default function Home() {
               exit={{ opacity: 0, y: -20 }}
               className="md:hidden mt-2 px-4"
             >
-              <div className="bg-background/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl space-y-1">
+              <div className="bg-background/90 backdrop-blur-xl border border-border rounded-2xl p-4 shadow-2xl space-y-1">
                 {navigation.map((item) => {
                   const isActive = activeSection === item.href.slice(1)
                   return (
@@ -273,7 +293,7 @@ export default function Home() {
                       className={`block px-4 py-3 text-sm font-medium rounded-xl transition-all ${
                         isActive
                           ? "text-emerald-600 bg-emerald-600/10"
-                          : "text-muted-foreground hover:text-emerald-600 hover:bg-white/5"
+                          : "text-muted-foreground hover:text-emerald-600 hover:bg-muted"
                       }`}
                     >
                       {item.name}
@@ -316,7 +336,7 @@ export default function Home() {
                 </motion.div>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-foreground leading-[1.05] tracking-tight">
                   Hi! I&apos;m{" "}
-                  <span className="block text-[#00674b] drop-shadow-sm">Tousif Qasim</span>
+                  <span className="block text-brand drop-shadow-sm">Tousif Qasim</span>
                 </h1>
                 <p className="mt-8 text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl font-medium">
                   Building professional, automated, and secure{" "}
@@ -349,7 +369,7 @@ export default function Home() {
                 </div>
 
               <div className="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 relative z-10">
-                  <StatsCounter end={7} suffix="+" label="Experience" />
+                  <StatsCounter end={13} label="Technologies" />
                   <StatsCounter end={50} suffix="+" label="Success" />
                   <StatsCounter end={100} suffix="%" label="Quality" />
                 </div>
@@ -437,10 +457,12 @@ export default function Home() {
         </div>
       </section>
 
+      <TechSlider />
+
       {/* About Section - Modern UI */}
-      <section id="about" className="relative py-24 overflow-hidden">
+      <section id="about" className="relative py-12 md:py-14 overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[#00674b]/[0.02] rounded-full blur-3xl" />
+          <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-brand/[0.02] rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-emerald-600/[0.02] rounded-full blur-3xl" />
         </div>
 
@@ -459,33 +481,36 @@ export default function Home() {
               viewport={{ once: true }}
               className="space-y-6"
             >
-              <div className="p-8 lg:p-10 rounded-[2.5rem] bg-white/[0.02] dark:bg-black/[0.02] backdrop-blur-3xl border border-white/10 dark:border-white/5 shadow-2xl relative overflow-hidden group">
-                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-[#00674b]/5 rounded-full blur-3xl group-hover:bg-[#00674b]/10 transition-all duration-700" />
+              <div className="p-8 lg:p-10 rounded-[2.5rem] bg-card dark:bg-white/[0.03] backdrop-blur-3xl border border-border shadow-2xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-all duration-700" />
                 
                 <div className="relative z-10 space-y-6 text-muted-foreground leading-relaxed text-lg">
                   <p>
-                    Hi! I&apos;m <span className="text-[#00674b] font-bold">Tousif Qasim</span>, a passionate WordPress and Shopify developer and an ICS graduate, currently studying Data Science at Ideoversity Training Institute, Arfa Tower. I have 7+ years of experience in WordPress, Shopify, and WHMCS development, delivering professional and highly functional web solutions.
+                    Hi! I&apos;m <span className="text-brand font-bold">Tousif Qasim</span>, a passionate WordPress and Shopify developer and an ICS graduate, currently studying Data Science at Ideoversity Training Institute, Arfa Tower. I work across WordPress, Shopify, and WHMCS development, delivering professional and highly functional web solutions.
+                  </p>
+                  <p>
+                    I own two hosting companies, <span className="text-brand font-bold">DigiX</span> and <span className="text-brand font-bold">CloudX Host</span>, and work as IT Director at <a href="https://gjtfoundation.com" target="_blank" rel="noopener" className="text-brand font-bold hover:underline underline-offset-4">Ghais Jhuggi Taleem Foundation</a>.
                   </p>
                   <p>
                     Currently diving into <span className="text-emerald-600 font-bold">Data Science</span> at Ideoversity Training Institute, I bring an analytical approach to web development—ensuring every line of code serves a business goal.
                   </p>
                   <p>
-                    Whether you need a full-scale hosting platform or a conversion-focused eCommerce store, I deliver solutions that are not just beautiful, but <span className="text-[#00674b] font-bold underline decoration-emerald-600/30 underline-offset-8">engineered to scale.</span>
+                    Whether you need a full-scale hosting platform or a conversion-focused eCommerce store, I deliver solutions that are not just beautiful, but <span className="text-brand font-bold underline decoration-emerald-600/30 underline-offset-8">engineered to scale.</span>
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-3 pt-8 mt-8 border-t border-white/10">
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-xs font-bold">
-                    <Mail className="h-4 w-4 text-[#00674b]" />
+                <div className="flex flex-wrap gap-3 pt-8 mt-8 border-t border-border">
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/60 border border-border text-xs font-bold">
+                    <Mail className="h-4 w-4 text-brand" />
                     <span>contact@tousifqasim.dev</span>
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-xs font-bold">
-                    <Phone className="h-4 w-4 text-[#00674b]" />
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/60 border border-border text-xs font-bold">
+                    <Phone className="h-4 w-4 text-brand" />
                     <span>+92 328 6477314</span>
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-xs font-bold">
-                    <MapPin className="h-4 w-4 text-[#00674b]" />
-                    <span>Hujra Shah Muqeem, Pakistan</span>
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/60 border border-border text-xs font-bold">
+                    <MapPin className="h-4 w-4 text-brand" />
+                    <span>Lahore, Pakistan</span>
                   </div>
                 </div>
               </div>
@@ -497,7 +522,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-4 mb-10">
+              <div className="flex items-center gap-4 mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-[#00674b] flex items-center justify-center shadow-xl shadow-emerald-900/20">
                   <GraduationCap className="h-7 w-7 text-white" />
                 </div>
@@ -516,12 +541,12 @@ export default function Home() {
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                     viewport={{ once: true }}
                   >
-                    <div className="p-5 rounded-2xl bg-white/[0.02] dark:bg-black/[0.02] border border-white/5 hover:border-[#00674b]/30 transition-all group flex items-center gap-5">
-                      <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#00674b]/10 transition-colors">
-                        <item.icon className="h-5 w-5 text-muted-foreground group-hover:text-[#00674b] transition-colors" />
+                    <div className="p-5 rounded-2xl bg-card dark:bg-white/[0.03] border border-border hover:border-brand/30 transition-all group flex items-center gap-5">
+                      <div className="w-12 h-12 rounded-xl bg-muted/60 flex items-center justify-center group-hover:bg-brand/10 transition-colors">
+                        <item.icon className="h-5 w-5 text-muted-foreground group-hover:text-brand transition-colors" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-bold text-foreground text-base group-hover:text-[#00674b] transition-colors">{item.title}</h4>
+                        <h4 className="font-bold text-foreground text-base group-hover:text-brand transition-colors">{item.title}</h4>
                         <p className="text-xs text-muted-foreground font-medium mt-0.5">{item.institution}</p>
                       </div>
                       <div className="text-right">
@@ -537,9 +562,9 @@ export default function Home() {
       </section>
 
       {/* Work Experience Section - Modern Bento Grid UI */}
-      <section id="experience" className="relative py-24 overflow-hidden bg-muted/20">
+      <section id="experience" className="relative py-12 md:py-14 overflow-hidden bg-muted/20">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#00674b]/[0.02] rounded-full blur-3xl" />
+          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-brand/[0.02] rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-emerald-600/[0.02] rounded-full blur-3xl" />
         </div>
 
@@ -548,22 +573,23 @@ export default function Home() {
             badge="Career Journey"
             title="Work"
             highlighted="Experience"
+            description="I own two web hosting companies, DigiX and CloudX Host, and work as IT Director at Ghais Jhuggi Taleem Foundation. I am based in Lahore, Pakistan, and available for WordPress, Shopify, WHMCS and web hosting projects."
           />
 
           <div className="grid md:grid-cols-2 gap-6">
             {workExperience.map((job, index) => (
               <motion.div
-                key={job.title}
+                key={job.company}
                 initial={{ opacity: 0, y: 30, scale: 0.95 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 className={job.featured ? "md:col-span-2" : ""}
               >
-                <div className={`relative overflow-hidden p-6 sm:p-8 rounded-[2rem] bg-white/[0.02] dark:bg-black/[0.02] backdrop-blur-3xl border border-white/10 dark:border-white/5 transition-all duration-500 group ${
+                <div className={`relative overflow-hidden p-6 sm:p-8 rounded-[2rem] bg-card dark:bg-white/[0.03] backdrop-blur-3xl border border-border transition-all duration-500 group ${
                   job.featured 
-                    ? "hover:border-[#00674b]/40 shadow-[0_20px_40px_rgba(0,103,75,0.05)]" 
-                    : "hover:border-[#00674b]/30 shadow-lg"
+                    ? "hover:border-brand/40 shadow-[0_20px_40px_rgba(0,103,75,0.05)]" 
+                    : "hover:border-brand/30 shadow-lg"
                 }`}>
                   <div className={`absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b ${job.color} opacity-40 group-hover:opacity-100 transition-opacity`} />
                   
@@ -583,15 +609,26 @@ export default function Home() {
                               Active
                             </span>
                           )}
-                          <span className="bg-white/5 text-muted-foreground border border-white/5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
-                            <Calendar className="h-3 w-3" />
-                            {job.period}
-                          </span>
+                          {job.period && (
+                            <span className="bg-muted/60 text-muted-foreground border border-border px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
+                              <Calendar className="h-3 w-3" />
+                              {job.period}
+                            </span>
+                          )}
                         </div>
-                        <h3 className={`font-black text-foreground group-hover:text-[#00674b] transition-colors ${job.featured ? "text-2xl" : "text-xl"}`}>
+                        <h3 className={`font-black text-foreground group-hover:text-brand transition-colors ${job.featured ? "text-2xl" : "text-xl"}`}>
                           {job.title}
                         </h3>
-                        <p className="text-emerald-600 font-bold text-sm tracking-wide mt-0.5">{job.company}</p>
+                        <p className="text-emerald-600 font-bold text-sm tracking-wide mt-0.5">
+                          {job.url ? (
+                            <a href={job.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline underline-offset-4">
+                              {job.company}
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ) : (
+                            job.company
+                          )}
+                        </p>
                       </div>
                     </div>
                     
@@ -603,9 +640,9 @@ export default function Home() {
                   </div>
                   
                   {job.skills && (
-                    <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/5">
+                    <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-border">
                       {job.skills.map((skill) => (
-                        <span key={skill} className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg bg-[#00674b]/5 text-[#00674b] border border-[#00674b]/10 group-hover:bg-[#00674b]/10 transition-colors">
+                        <span key={skill} className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg bg-brand/5 text-brand border border-brand/10 group-hover:bg-brand/10 transition-colors">
                           {skill}
                         </span>
                       ))}
@@ -619,9 +656,9 @@ export default function Home() {
       </section>
 
       {/* Services Section - Modern UI */}
-      <section id="services" className="relative py-24 overflow-hidden">
+      <section id="services" className="relative py-12 md:py-14 overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/3 left-0 w-[600px] h-[600px] bg-[#00674b]/[0.02] rounded-full blur-3xl" />
+          <div className="absolute top-1/3 left-0 w-[600px] h-[600px] bg-brand/[0.02] rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-600/[0.02] rounded-full blur-3xl" />
         </div>
 
@@ -632,7 +669,7 @@ export default function Home() {
             highlighted="Deliver"
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="phone-swipe md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8">
             {services.map((service, index) => (
               <motion.div
                 key={service.title}
@@ -641,15 +678,15 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className="h-full p-8 rounded-[2.5rem] bg-white/[0.02] dark:bg-black/[0.02] backdrop-blur-3xl border border-white/10 dark:border-white/5 group hover:border-[#00674b]/40 hover:shadow-[0_20px_40px_rgba(0,103,75,0.05)] transition-all duration-500 relative overflow-hidden flex flex-col">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 bg-[#00674b]/5 rounded-full blur-3xl group-hover:bg-[#00674b]/10 transition-colors" />
+                <div className="h-full p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] bg-card dark:bg-white/[0.03] backdrop-blur-3xl border border-border group hover:border-brand/40 hover:shadow-[0_20px_40px_rgba(0,103,75,0.05)] transition-all duration-500 relative overflow-hidden flex flex-col">
+                  <div className="absolute -right-10 -top-10 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors" />
                   
                   <div className="relative z-10 flex flex-col flex-1">
                     <div className="w-16 h-16 rounded-2xl bg-[#00674b] flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-xl shadow-emerald-900/20">
                       <service.icon className="h-8 w-8 text-white" />
                     </div>
                     
-                    <h3 className="text-xl font-black text-foreground mb-4 group-hover:text-[#00674b] transition-colors leading-tight">
+                    <h3 className="text-xl font-black text-foreground mb-4 group-hover:text-brand transition-colors leading-tight">
                       {service.title}
                     </h3>
                     
@@ -657,7 +694,7 @@ export default function Home() {
                       {service.description}
                     </p>
 
-                    <a href="#pricing" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#00674b] group-hover:translate-x-2 transition-all duration-300">
+                    <a href="#pricing" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand group-hover:translate-x-2 transition-all duration-300">
                       Learn More <ChevronRight className="h-4 w-4" />
                     </a>
                   </div>
@@ -668,11 +705,15 @@ export default function Home() {
         </div>
       </section>
 
+<HostingSection />
+
 <PricingSection currency={currency} />
 
 <PortfolioSection />
 
 <ReviewsSection />
+
+<ProcessSection />
 
 <ContactSection />
 

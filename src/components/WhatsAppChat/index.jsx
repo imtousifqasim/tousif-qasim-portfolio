@@ -9,7 +9,7 @@ const knowledgeBase = [
   },
   {
     keywords: ["who", "about", "tousif", "developer", "introduce"],
-    reply: "Acha! Tousif ke baare mein jaanna chahte ho 😄\n\nTousif Qasim ek professional WordPress Developer hai jo Lahore, Pakistan mein rehta hai. 7+ saal ka experience hai aur 100+ projects complete kar chuka hai — USA, UK, Germany, Greece tak clients hain.\n\nWordPress, WooCommerce, WHMCS, Hotel Booking Sites — sab ka expert hai.\n\nKoi specific sawaal hai Tousif ke baare mein? 🤔",
+    reply: "Acha! Tousif ke baare mein jaanna chahte ho 😄\n\nTousif Qasim ek professional WordPress Developer hai jo Lahore, Pakistan mein rehta hai. 100+ projects complete kar chuka hai — USA, UK, Germany, Greece tak clients hain.\n\nWordPress, WooCommerce, WHMCS, Hotel Booking Sites — sab ka expert hai.\n\nKoi specific sawaal hai Tousif ke baare mein? 🤔",
   },
   {
     keywords: ["service", "services", "what do you", "offer", "provide", "work"],
@@ -17,7 +17,7 @@ const knowledgeBase = [
   },
   {
     keywords: ["wordpress", "wp", "theme", "plugin", "elementor"],
-    reply: "WordPress ki baat hai toh Tousif ka pakka domain hai! 💪\n\n7+ saal ka experience, 100+ projects, Elementor aur WPBakery dono mein kaam karta hai. Agar simple blog ho ya complex enterprise site — sab karke dikhaya hai.\n\nAapko WordPress mein specifically kya chahiye? Theme customize karna hai ya nayi site banwani hai? 🤔",
+    reply: "WordPress ki baat hai toh Tousif ka pakka domain hai! 💪\n\n100+ projects, Elementor aur WPBakery dono mein kaam karta hai. Agar simple blog ho ya complex enterprise site — sab karke dikhaya hai.\n\nAapko WordPress mein specifically kya chahiye? Theme customize karna hai ya nayi site banwani hai? 🤔",
   },
   {
     keywords: ["woocommerce", "ecommerce", "e-commerce", "online store", "shop", "store"],
@@ -33,7 +33,7 @@ const knowledgeBase = [
   },
   {
     keywords: ["experience", "years", "how long", "expert", "senior", "skilled"],
-    reply: "Oho! Experience ke baray mein jaanna chahte ho? 😄\n\nTousif ne 2016 mein start kiya tha — ab 7+ saal ho gaye hain. 100+ projects complete! USA, UK, Germany, Greece — sab jagah clients hain.\n\n📅 2016 – AZ Software House mein junior\n📅 2018 – DigiX mein Full Stack\n📅 2019 – KodeXs mein Senior WHMCS Dev\n📅 2020–Present – DigiScripts mein WordPress Architect\n\nKoi specific cheez jaanni hai experience ke baray mein? 🤔",
+    reply: "Oho! Experience ke baray mein jaanna chahte ho? 😄\n\nTousif ne Hujra Shah Muqeem se start kiya tha, ab Lahore mein hai. 100+ projects complete! USA, UK, Germany, Greece — sab jagah clients hain.\n\n📅 Dec 2024–Mar 2026 – AZ Software House mein Manager\n📅 Oct 2026–Present – Ghais Jhuggi Taleem Foundation mein IT Director\n🖥️ Apni hosting companies: DigiX (Sep 2025 se) aur CloudX Host (Sep 2026 se)\n\nKoi specific cheez jaanni hai experience ke baray mein? 🤔",
   },
   {
     keywords: ["project", "portfolio", "work", "example", "sample", "website", "built", "made"],
@@ -98,8 +98,8 @@ const knowledgeBase = [
     reply: "Communication ki tension na lo! 😊\n\nTousif dono bolta hai:\n🇬🇧 English — professional level\n🇵🇰 Urdu — native\n\nJo bhi aapko comfortable ho, usme baat karo!\nAap kaunsa prefer karte ho? 😊",
   },
   {
-    keywords: ["digix", "company", "agency", "firm", "team", "organization", "studio"],
-    reply: "DigiX — Tousif ki apni agency! 🏢\n\nLahore se operate karti hai, worldwide clients ke sath kaam karti hai. WordPress, WooCommerce, WHMCS mein specialize hai. 100+ projects deliver kar chuke hain!\n\nYeh koi bari company nahi hai — but ek choti agency mein directly expert se baat hoti hai, no middlemen! ✨\n\nAap agency pasand karte ho ya direct freelancer? 🤔",
+    keywords: ["digix", "cloudx", "company", "agency", "firm", "team", "organization", "studio"],
+    reply: "DigiX aur CloudX Host — dono Tousif ki apni hosting companies hain! 🖥️\n\nCloudX Host poora custom coded hai aur Tousif ke apne banaye hue custom solution par chalta hai.\n\nAap directly Tousif se baat karte ho, no middlemen! ✨\n\nAapko hosting chahiye ya website bhi banwani hai? 🤔",
   },
   {
     keywords: ["hosting", "server", "host", "domain", "cpanel", "vps", "digitalocean", "cloud", "deploy"],
@@ -212,7 +212,7 @@ const knowledgeBase = [
   },
   {
     keywords: ["doosra", "competitor", "compare", "koi aur", "dusra developer", "agency", "better", "kyun tousif", "kyun aap"],
-    reply: "Kyun Tousif? Suno! 😊\n\n⭐ 7+ years experience\n✅ 100+ successful projects\n🌍 International clients\n💬 Direct communication — no middlemen\n🚀 Fast delivery\n🔒 Post-delivery support\n💰 Competitive pricing\n🇵🇰 Pakistani — local problems ki samajh\n\nEk baar baat karo — khud fark mehsoos hoga! Aapko kya specific chahiye jo Tousif mein dekhna chahte ho? 🤔",
+    reply: "Kyun Tousif? Suno! 😊\n\n✅ 100+ successful projects\n🌍 International clients\n💬 Direct communication — no middlemen\n🚀 Fast delivery\n🔒 Post-delivery support\n💰 Competitive pricing\n🇵🇰 Pakistani — local problems ki samajh\n\nEk baar baat karo — khud fark mehsoos hoga! Aapko kya specific chahiye jo Tousif mein dekhna chahte ho? 🤔",
     showWhatsApp: true,
   },
   {
@@ -335,12 +335,12 @@ const knowledgeBase = [
   // DUSRE NE SASTA BATAYA
   {
     keywords: ["dusre ne", "kisi ne", "sasta mila", "aur sasta", "woh kam mein", "competitor sasta", "itna kyun", "woh deta"],
-    reply: "Compare karo bilkul! Lekin yeh socho: 🤔\n\n⚠️ Sasta developer = hidden risks:\n❌ Poor code quality\n❌ No support after delivery\n❌ Copy-paste themes\n❌ Security issues\n\n✅ Tousif ke sath:\n✅ 7+ years, 100+ projects\n✅ Proper support & quality\n✅ Original work\n\nEk Lahore company ne PKR 15,000 mein website banwayi — 3 months baad PKR 85,000 mein fix karwani pari! 😅\n\nSahi investment pehli baar karo! 💯",
+    reply: "Compare karo bilkul! Lekin yeh socho: 🤔\n\n⚠️ Sasta developer = hidden risks:\n❌ Poor code quality\n❌ No support after delivery\n❌ Copy-paste themes\n❌ Security issues\n\n✅ Tousif ke sath:\n✅ 100+ projects\n✅ Proper support & quality\n✅ Original work\n\nEk Lahore company ne PKR 15,000 mein website banwayi — 3 months baad PKR 85,000 mein fix karwani pari! 😅\n\nSahi investment pehli baar karo! 💯",
   },
   // AGENCY VS FREELANCER
   {
     keywords: ["agency", "company", "freelancer", "kaun better", "firm", "individual", "solo", "team"],
-    reply: "Agency vs Freelancer — yeh aksar confusion hoti hai! 😊\n\n🏢 Agency:\n✅ Team hai\n❌ Expensive, middlemen involved\n\n👨‍💻 Tousif (Expert Freelancer):\n✅ Direct baat hoti hai\n✅ Better pricing\n✅ Personal attention\n✅ Faster decisions\n✅ 7+ years, 100+ projects\n\nAap directly expert se kaam karwate ho — no middlemen! Kya lagta hai aapko? 🤔",
+    reply: "Agency vs Freelancer — yeh aksar confusion hoti hai! 😊\n\n🏢 Agency:\n✅ Team hai\n❌ Expensive, middlemen involved\n\n👨‍💻 Tousif (Expert Freelancer):\n✅ Direct baat hoti hai\n✅ Better pricing\n✅ Personal attention\n✅ Faster decisions\n✅ 100+ projects\n\nAap directly expert se kaam karwate ho — no middlemen! Kya lagta hai aapko? 🤔",
   },
   // PART TIME YA FULL TIME
   {

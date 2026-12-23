@@ -10,6 +10,7 @@ const projects = [
   {
     type: "Hotel Booking",
     title: "Viola Hotel Suites",
+    category: "Hotels & Stays",
     url: "https://viola-hotel.com",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940599/Viola_Hotel_ydhxfr.png",
     tags: ["WordPress", "Elementor", "Custom CSS", "Booking Integration"],
@@ -21,6 +22,7 @@ const projects = [
   {
     type: "Vacation Rental",
     title: "Mykonos Heritage Apartments",
+    category: "Vacation Rentals",
     url: "https://mykonosheritage.com",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940603/Mykonos_Heritage_Apartments_bd3hb6.png",
     tags: ["WordPress", "Elementor", "Social Media Integration", "Responsive Design"],
@@ -32,6 +34,7 @@ const projects = [
   {
     type: "Cabin Rental + Hostaway",
     title: "Peak Adventure Getaways",
+    category: "Vacation Rentals",
     url: "https://peakadventuregetaways.com",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940604/Peak_Adventure_Getaways_w5etqs.png",
     tags: ["WordPress", "Elementor", "Hostaway API", "SEO Optimization", "OG Meta"],
@@ -43,6 +46,7 @@ const projects = [
   {
     type: "Surf & Stay",
     title: "Taghazout Life Surf House",
+    category: "Hotels & Stays",
     url: "https://taghazoutlife.com",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940596/Taghazout_Life_Surf_House_kgmsfm.png",
     tags: ["WordPress", "WPBakery", "OG/Social Meta", "Lifestyle Photography"],
@@ -54,6 +58,7 @@ const projects = [
   {
     type: "STR Management + API",
     title: "Elite Host Rentals",
+    category: "Vacation Rentals",
     url: "https://elitehostrentals.com",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940603/Elite_Host_Rentals_w17xad.png",
     tags: ["WordPress", "Elementor", "API Integration", "Dynamic Pricing", "Multi-channel Listing"],
@@ -65,6 +70,7 @@ const projects = [
   {
     type: "Direct Booking Hotel",
     title: "AnyRoomDirect",
+    category: "Hotels & Stays",
     url: "https://anyroomdirect.de",
     image: "https://res.cloudinary.com/dy3l9ls1n/image/upload/q_auto/f_auto/v1781940606/AnyRoomDirect_yyhrxa.png",
     tags: ["WordPress", "Elementor", "Booking System", "SEO", "OG Meta", "German Market"],
@@ -75,13 +81,24 @@ const projects = [
   },
 ]
 
+const filters = ["All", "Hotels & Stays", "Vacation Rentals"]
+
 const getScreenshotUrl = (url: string) =>
   `https://image.thum.io/get/width/1280/crop/900/viewportWidth/1280/png/${url}`
 
 export function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [filter, setFilter] = useState("All")
   const modalRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+
+  const visibleProjects = projects.filter((project) => filter === "All" || project.category === filter)
+
+  const changeFilter = (next: string) => {
+    setFilter(next)
+    listRef.current?.scrollTo({ left: 0 })
+  }
 
   useEffect(() => {
     if (isModalOpen) {
@@ -120,10 +137,10 @@ export function PortfolioSection() {
 
   return (
     <>
-      <section id="portfolio" className="relative py-24 overflow-hidden">
+      <section id="portfolio" className="relative py-12 md:py-14 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-500/[0.03] rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-[#00674b]/[0.03] rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-brand/[0.03] rounded-full blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,8 +151,26 @@ export function PortfolioSection() {
             description="WordPress and web solutions for hotels, vacation rentals, and hospitality brands worldwide."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {projects.map((project, index) => (
+          <div className="flex flex-wrap justify-center gap-2 mb-8" role="group" aria-label="Filter projects">
+            {filters.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={filter === name}
+                onClick={() => changeFilter(name)}
+                className={`h-11 px-5 rounded-full border text-sm font-bold transition-colors ${
+                  filter === name
+                    ? "bg-[#00674b] border-[#00674b] text-white"
+                    : "bg-card dark:bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-brand/40"
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+
+          <div ref={listRef} className="phone-swipe md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8">
+            {visibleProjects.map((project, index) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, y: 30 }}
@@ -144,9 +179,9 @@ export function PortfolioSection() {
                 viewport={{ once: true }}
                 className="group relative"
               >
-                <div className="rounded-[2rem] overflow-hidden border border-white/10 dark:border-white/5 bg-white/[0.02] dark:bg-black/[0.02] backdrop-blur-xl transition-all duration-500 h-full flex flex-col hover:border-[#00674b]/40 hover:shadow-[0_20px_40px_rgba(0,103,75,0.1)] hover:-translate-y-1">
+                <div className="rounded-[2rem] overflow-hidden border border-border bg-card dark:bg-white/[0.03] backdrop-blur-xl transition-all duration-500 h-full flex flex-col hover:border-brand/40 hover:shadow-[0_20px_40px_rgba(0,103,75,0.1)] hover:-translate-y-1">
                   <div className="relative">
-                    <div className="bg-muted/30 px-4 py-2.5 flex items-center gap-2 border-b border-white/5">
+                    <div className="bg-muted/30 px-4 py-2.5 flex items-center gap-2 border-b border-border">
                       <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
@@ -166,8 +201,8 @@ export function PortfolioSection() {
                         style={{ backgroundImage: `url(${project.image || getScreenshotUrl(project.url)})` }}
                       />
 
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-2 pointer-events-none">
-                        <span className="text-[10px] font-medium text-muted-foreground bg-background/50 backdrop-blur-sm px-3 py-1 rounded-full border border-white/5">
+                      <div className="hidden md:block absolute bottom-3 left-1/2 -translate-x-1/2 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-2 pointer-events-none">
+                        <span className="text-[10px] font-medium text-muted-foreground bg-background/50 backdrop-blur-sm px-3 py-1 rounded-full border border-border">
                           ↓ Hover to scroll
                         </span>
                       </div>
@@ -175,10 +210,10 @@ export function PortfolioSection() {
                   </div>
 
                   <div className="p-6 flex flex-col flex-1">
-                    <span className="text-[#00674b] font-bold text-[10px] uppercase tracking-[0.2em] mb-2">
+                    <span className="text-brand font-bold text-[10px] uppercase tracking-[0.2em] mb-2">
                       {project.type}
                     </span>
-                    <h3 className="text-xl font-black text-foreground mb-2 leading-tight group-hover:text-[#00674b] transition-colors">
+                    <h3 className="text-xl font-black text-foreground mb-2 leading-tight group-hover:text-brand transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">
@@ -188,13 +223,13 @@ export function PortfolioSection() {
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full bg-[#00674b]/10 text-[#00674b] border border-[#00674b]/20"
+                          className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full bg-brand/10 text-brand border border-brand/20"
                         >
                           {tag}
                         </span>
                       ))}
                       {project.tags.length > 3 && (
-                        <span className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full bg-white/5 text-muted-foreground border border-white/10">
+                        <span className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full bg-muted/60 text-muted-foreground border border-border">
                           +{project.tags.length - 3}
                         </span>
                       )}
@@ -211,7 +246,7 @@ export function PortfolioSection() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="flex-1 border-white/10 text-muted-foreground hover:text-foreground hover:border-[#00674b]/50 hover:bg-[#00674b]/5 font-bold text-xs h-10 rounded-xl transition-all"
+                        className="flex-1 border-border text-muted-foreground hover:text-foreground hover:border-brand/50 hover:bg-brand/5 font-bold text-xs h-10 rounded-xl transition-all"
                         asChild
                       >
                         <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -231,12 +266,12 @@ export function PortfolioSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             viewport={{ once: true }}
-            className="mt-16 text-center"
+            className="mt-10 text-center"
           >
             <Button
               variant="outline"
               size="lg"
-              className="rounded-2xl px-10 h-14 font-bold border-[#00674b]/20 text-[#00674b] hover:border-[#00674b]/50 hover:bg-[#00674b]/5 transition-all"
+              className="rounded-2xl px-10 h-14 font-bold border-brand/20 text-brand hover:border-brand/50 hover:bg-brand/5 transition-all"
               asChild
             >
               <a href="https://wa.me/923286477314" target="_blank" rel="noopener noreferrer">
@@ -264,11 +299,12 @@ export function PortfolioSection() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 60, scale: 0.96 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-3xl bg-background border border-white/10 dark:border-white/5 rounded-[2rem] overflow-hidden shadow-2xl relative my-auto"
+              className="w-full max-w-3xl bg-background border border-border rounded-[2rem] overflow-hidden shadow-2xl relative my-auto"
             >
               <button
+                aria-label="Close"
                 onClick={closeModal}
-                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-background/50 backdrop-blur-sm border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/10 transition-all"
+                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-background/50 backdrop-blur-sm border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -299,7 +335,7 @@ export function PortfolioSection() {
 
               <div className="p-6 sm:p-8 space-y-8">
                 <div>
-                  <p className="text-[#00674b] font-bold text-[11px] uppercase tracking-[0.2em] mb-2">
+                  <p className="text-brand font-bold text-[11px] uppercase tracking-[0.2em] mb-2">
                     {selectedProject.type}
                   </p>
                   <h2 className="text-3xl sm:text-4xl font-black text-foreground">
@@ -309,7 +345,7 @@ export function PortfolioSection() {
                     href={selectedProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-[#00674b] text-sm mt-2 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-brand text-sm mt-2 transition-colors"
                   >
                     {selectedProject.url}
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -348,11 +384,11 @@ export function PortfolioSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-border">
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-full bg-[#00674b]/10 text-[#00674b] border border-[#00674b]/20"
+                      className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-full bg-brand/10 text-brand border border-brand/20"
                     >
                       {tag}
                     </span>
